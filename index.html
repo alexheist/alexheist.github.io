@@ -3,12 +3,17 @@ layout: default
 title: alex heist
 description: the personal website of alex heist
 ---
-{% include welcome.html greeting="Welcome!<br>You've found your way to the personal website of" is_home=true %}
-{% include column.html date_str=site.posts.first.date_str title=site.posts.first.title content=site.posts.first.content %}
-{% include vignettes.html %}
+<div id="home">
 
-{%- comment -%} <section id="posts" class="posts">
-    {% for post in site.posts %}
-    <p>{{post.title}}</p>
-    {%endfor %}
-</section> {%- endcomment -%}
+<section class="welcome">
+    <img class="welcome__image" src="/assets/images/greeting.jpg" />
+    <p class="welcome__greeting sans_serif">Welcome!<br>You've found your way to the personal website of</p>
+
+    <div class="welcome__name serif"><p data-z data-z-depth="21px">alex heist</p></div>
+</section>
+
+<section class="mobile">
+    <p class="mobile__text serif">This is not a mobile-accessible site</p>
+</section>
+
+</div>
