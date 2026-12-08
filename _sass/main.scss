@@ -1,21 +1,3 @@
-*,
-*::before,
-*::after {
-    box-sizing: border-box;
-}
-
-/*
-    credit: Manu Moreale
-    link: https://manuelmoreale.com/typography-and-spacing-in-css
-*/
-@mixin aku-type {
-    $baseSize: 0.6rem; // Base Font Size 15/25;
-    $baseRatio: .8 , 1 , 1.25 , 1.563 , 1.953 , 2.441;
-    font-size: $baseSize * nth($baseRatio , 2);
-    font-family: inherit;
-    line-height: 1rem;
-}
-
 @font-face {
     font-family: "Stamps";
     src: url('../fonts/Stamps-Regular.ttf');
@@ -37,41 +19,20 @@ $alt-text: #f3ce32;
 $blue: #57c4e5;
 $coral: #ff8360;
 
-// .flowertb {
-//   mask: 
-//     linear-gradient(0,#0000 60px,#000 0) 0 30px,
-//     radial-gradient(30px,#000 calc(100% - 1px),#0000) 50%/55.5px 60px repeat space
-// }
-
-.flowert {
-  -webkit-mask: 
-    linear-gradient(180deg,#0000 30px,#000 0),
-    radial-gradient(30px,#000 calc(100% - 1px),#0000) top/55.5px 60px;
-
-  mask: 
-    linear-gradient(180deg,#0000 30px,#000 0),
-    radial-gradient(30px,#000 calc(100% - 1px),#0000) top/55.5px 60px;
-}
-
-/* Animation rule */
-@keyframes scroll-left {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-100%);
-  }
-}
-
 html {
-    @include aku-type;
-    font-size: 16px;
-    font-family: 'Hind', sans-serif;
-    color: $primary-text;
+    font-size: 28px;
 }
 
 body {
     margin: 0;
+}
+
+#home {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    margin: 0;
+    padding: 0;
 }
 
 a {
@@ -98,11 +59,13 @@ a {
 }
 
 .welcome {
-    position: relative;
+    position: absolute;
     margin: 0 auto;
     text-align: center;
     height: 23rem;
-    max-width: 600px;
+    width: 23rem;
+    top: calc(50% - (23rem/2));
+    left: calc(50% - (23rem/2));
 
     &__image {
         position: absolute;
@@ -134,155 +97,42 @@ a {
         letter-spacing: -.25rem;
         font-weight: 600;
         color: $coral;
-        bottom: -2rem;
+        bottom: -5.5rem;
         width: 100%;
         left: 50%;
         transform: translateX(-50%);
     }
 }
 
-.note {
-    margin: 50px auto 25px;
-    text-align: center;
-    font-size: 2rem;
-    color: $coral;
+.mobile {
+    display: none;
 }
 
-.vignettes {
-    background-color: $blue;
-    display: flex;
-    padding: 50px 0;
-    overflow: hidden;
-    width: 100%;
-    user-select: none;
-
-    &__marquee {
-        display: flex;
-        flex-shrink: 0;
-        min-width: 100%;
-        justify-content: space-around;
-        animation: scroll-left calc(15s * 9) linear infinite;
-    }
-
-    &__hoverPause:hover &__marquee {
-        animation-play-state: paused;
-    }
-}
-
-.vignette {
-    position: relative;
-    margin: 0;
-    color: $emphasis-text;
-    display: grid;
-    width: 100%;
-    grid-template-rows: auto auto;
-    grid-template-columns: auto;
-    column-gap: 10px;
-    align-items: center;
-
-    &__image {
-        width: 80vw;
-        margin: 10px auto;
-        border-radius: 25px;
-        border: 5px solid $alt-text;
-    }
-
-    &__content {
-        background-color: $blue;
-        color: $bg;
-        font-weight: 600;
-        font-size: .8rem;
-        border-left: 2.5px solid $alt-text;
-        padding: 5px 10px;
-        display: grid;
-        width: calc(80vw - 20px);
-        margin: 0 20px;
-        grid-template-rows: auto auto auto;
-        height: fit-content;
-        align-self: center;
-    }
-
-    &__text {
-        margin: 0;
-    }
-
-    &__date {
-        display: inline;
-        margin: .25rem 0 0 0;
-        justify-self: left;
-    }
-
-    &__weekday {
-        margin: 0;
-    }
-}
-
-.column {
-    width: 90%;
-    max-width: 1080px;
-    margin: 6rem auto;
-
-    &__content {
-        display: grid;
-        grid-template-rows: auto auto;
-        grid-template-columns: auto;
-    }
-
-    &__image {
-        width: 100%;
-    }
-
-    &__text {
-        background-color: #fafafa;
-        font-size: .8rem;
-        border-left: 2.5px solid $alt-text;
-        padding: 5px 10px;
-        width: calc(90% - 20px);
-        margin: 0 auto;
-    }
-}
-
-@media screen and (min-width: 600px) {
+@media screen and (max-width: 767px) {
     html {
-        font-size: 28px;
+        background-color: #57c4e5;
     }
 
     .welcome {
-        max-width: 600px;
+        display: none;
     }
 
-    .vignette {
-        grid-template-rows: auto;
-        grid-template-columns: 5fr 4fr;
-        column-gap: 25px;
-
-        &__image {
-            max-width: 500px;
-            width: 100%;
-            height: auto;
-            margin: 10px 0;
-            justify-self: end;
-        }
-
-        &__content {
-            width: 400px;
-            font-size: .7rem;
-            justify-self: start;
-            display: grid;
-            grid-template-rows: auto auto auto;
-        }
-    }
-
-    .column {
-        &__content {
-            grid-template-rows: auto;
-            grid-template-columns: 2fr 1fr;
-        }
+    .mobile {
+        display: inline;
+        width: 400px;
+        height: 300px;
+        top: calc(50% - (150px));
+        left: calc(50% - (200px));
+        position: absolute;
+        margin: 0;
 
         &__text {
-            height: fit-content;
-            font-size: .6rem;
-            align-self: center;
+            margin: 0;
+            padding: 0;
+            color: #f3ce32;
+            font-size: 3rem;
+            font-weight: bold;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
         }
     }
 }
