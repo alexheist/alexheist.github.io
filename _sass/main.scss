@@ -20,7 +20,8 @@ $blue: #57c4e5;
 $coral: #ff8360;
 
 html {
-    font-size: 28px;
+    font-size: max(18px, .9vw);
+    background-color: #57c4e5;
 }
 
 body {
@@ -31,8 +32,13 @@ body {
     width: 100vw;
     height: 100vh;
     overflow: hidden;
+    text-overflow: clip;
     margin: 0;
     padding: 0;
+    background-image: url("/assets/images/bg.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
 }
 
 a {
@@ -62,15 +68,14 @@ a {
     position: absolute;
     margin: 0 auto;
     text-align: center;
-    height: 23rem;
-    width: 23rem;
-    top: calc(50% - (23rem/2));
-    left: calc(50% - (23rem/2));
+    height: 16rem;
+    width: 16rem;
+    top: calc(50% - (8rem));
+    left: calc(50% - (8rem));
 
     &__image {
         position: absolute;
-        width: 20rem;
-        max-width: 600px;
+        width: 16rem;
         top: 0;
         left: 50%;
         transform: translateX(-50%);
@@ -78,26 +83,27 @@ a {
 
     &__greeting {
         position: absolute;
-        font-size: 1.5rem;
-        line-height: 1.75rem;
+        font-size: 1.1rem;
+        line-height: 1.1rem;
         letter-spacing: .05rem;
         font-weight: 600;
         font-style: italic;
         color: $alt-text;
-        width: 15rem;
+        width: 12rem;
         max-width: 400px;
-        top: 1.5rem;
+        top: 2rem;
         left: 50%;
         transform: translateX(-50%);
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.18);
     }
 
     &__name {
         position: absolute;
-        font-size: 8.5rem;
+        font-size: 6.5rem;
         letter-spacing: -.25rem;
         font-weight: 600;
         color: $coral;
-        bottom: -5.5rem;
+        bottom: -6rem;
         width: 100%;
         left: 50%;
         transform: translateX(-50%);
@@ -109,10 +115,6 @@ a {
 }
 
 @media screen and (max-width: 767px) {
-    html {
-        background-color: #57c4e5;
-    }
-
     .welcome {
         display: none;
     }
